@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>demo api</title>
+</head>
+<body>
+    <h1>ทดสอบเรียก API</h1>
+
+    <button onclick="getData()">ดึงข้อมูลจาก API</button>
+
+    <p>Status Code: <span id="status"></span></p>
+
+    <pre id="result"></pre>
+
+  <script>
+      function getData() {
+        fetch("https://jsonplaceholder.typicode.com/users/999")
+          .then(function (response) {
+            document.getElementById("status").innerHTML = response.status;
+            return response.json();
+        })
+          .then(function (data) {
+            document.getElementById("result").innerHTML = JSON.stringify(data, null, 2);
+        });
+      }
+  </script>
+</body>
+</html>
